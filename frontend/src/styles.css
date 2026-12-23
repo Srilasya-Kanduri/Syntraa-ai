@@ -1,0 +1,39 @@
+@import "tailwindcss";
+
+@theme {
+  --color-burgundy: #541D2A;
+  --color-wine: #35131D;
+  --color-ivory: #F7F2E9;
+  --color-cream: #EEE5D8;
+  --color-taupe: #B6A797;
+  --color-charcoal: #292526;
+  --color-sage: #899184;
+  --color-amber: #D6A45C;
+  --font-display: "Cormorant Garamond", "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif;
+  --font-sans: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+}
+
+body { background: var(--color-ivory); color: var(--color-charcoal); font-family: var(--font-sans); }
+.card { background: #fffdf8; border: 1px solid #e3d8c7; border-radius: 18px; padding: 1.25rem; }
+.label { font-size: .68rem; letter-spacing: .18em; text-transform: uppercase; color: #7d6f61; }
+.btn { border-radius: 999px; padding: .5rem 1.1rem; font-size: .85rem; font-weight: 600; cursor: pointer;
+       border: 1px solid var(--color-burgundy); color: var(--color-burgundy); background: transparent; }
+.btn:hover { background: var(--color-cream); }
+.btn:disabled { opacity: .45; cursor: not-allowed; }
+.btn-solid { background: var(--color-burgundy); color: var(--color-ivory); }
+.btn-solid:hover { background: var(--color-wine); }
+.tbl { width: 100%; font-size: .85rem; border-collapse: collapse; }
+.tbl th { text-align: left; font-size: .68rem; letter-spacing: .12em; text-transform: uppercase;
+          color: #7d6f61; padding: .5rem; border-bottom: 1px solid var(--color-taupe); }
+.tbl td { padding: .55rem .5rem; border-bottom: 1px solid var(--color-cream); vertical-align: top; }
+pre.json { background: var(--color-cream); border-radius: 10px; padding: .75rem; font-size: .72rem;
+           white-space: pre-wrap; word-break: break-word; max-height: 18rem; overflow: auto; }
+.edge { stroke: #6d4650; stroke-width: 1; fill: none; transition: stroke .3s; }
+.edge-active { stroke: var(--color-amber); stroke-width: 2; stroke-dasharray: 6 8; animation: flow .9s linear infinite; }
+.edge-done { stroke: var(--color-sage); stroke-width: 1.5; }
+.pulse { animation: pulse 1.6s ease-in-out infinite; }
+.rise { animation: rise .35s ease-out both; }
+@keyframes flow { to { stroke-dashoffset: -28; } }
+@keyframes pulse { 50% { opacity: .35; } }
+@keyframes rise { from { opacity: 0; transform: translateY(6px); } }
+@media (prefers-reduced-motion: reduce) { .edge-active, .pulse, .rise { animation: none; } }
